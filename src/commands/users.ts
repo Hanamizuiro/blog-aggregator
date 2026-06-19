@@ -1,5 +1,9 @@
 import { setUser } from "../config.js";
-import { createUser, getUser } from "../lib/db/quaries/users.js";
+import {
+  createUser,
+  getUser,
+  deleteAllUsers,
+} from "../lib/db/quaries/users.js";
 
 export async function handlerLogin(cmdName: string, ...args: string[]) {
   if (args.length !== 1) {
@@ -29,4 +33,9 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
 
   setUser(user.name);
   console.log("User created successfully!");
+}
+
+export async function handlerDeleteAllUsers() {
+  await deleteAllUsers();
+  console.log("All users deleted successfully!");
 }
