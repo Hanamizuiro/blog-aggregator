@@ -15,6 +15,13 @@
       "when": 1781883834275,
       "tag": "0001_jittery_lester",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781890445286,
+      "tag": "0002_familiar_stranger",
+      "breakpoints": true
     }
   ]
 }

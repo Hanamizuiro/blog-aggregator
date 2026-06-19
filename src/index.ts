@@ -9,7 +9,15 @@ import {
   handlerDeleteAllUsers,
   handlerGetUsers,
 } from "./commands/users.js";
-import { handlerAgg, handlerAddFeed, handlerFeeds } from "./commands/rss.js";
+import {
+  handlerAgg,
+  handlerAddFeed,
+  handlerFeeds,
+  handlerFollow,
+  handlerFollowing,
+  handlerUnfollow,
+} from "./commands/rss.js";
+import { middlewareLoggedIn } from "./commands/middleware.js";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -28,8 +36,32 @@ async function main() {
   registerCommand(commandsRegistry, "reset", handlerDeleteAllUsers);
   registerCommand(commandsRegistry, "users", handlerGetUsers);
   registerCommand(commandsRegistry, "agg", handlerAgg);
-  registerCommand(commandsRegistry, "addfeed", handlerAddFeed);
   registerCommand(commandsRegistry, "feeds", handlerFeeds);
+  registerCommand(
+    commandsRegistry,
+    "addfeed",
+    middlewareLoggedIn(handlerAddFeed),
+  );
+  registerCommand(
+    commandsRegistry,
+    "addfeed",
+    middlewareLoggedIn(handlerAddFeed),
+  );
+  registerCommand(
+    commandsRegistry,
+    "follow",
+    middlewareLoggedIn(handlerFollow),
+  );
+  registerCommand(
+    commandsRegistry,
+    "following",
+    middlewareLoggedIn(handlerFollowing),
+  );
+  registerCommand(
+    commandsRegistry,
+    "unfollow",
+    middlewareLoggedIn(handlerUnfollow),
+  );
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
