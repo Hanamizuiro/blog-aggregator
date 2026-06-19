@@ -1,4 +1,21 @@
 import { fetchFeed } from "../lib/rss/fetch.js";
+import { getUser } from "../lib/db/quaries/users.js";
+import { createFeed, printFeed } from "../lib/db/quaries/feeds.js";
+import { readConfig, setUser } from "../config.js";
+
+export async function handlerAddFeed(cmdName: string, ...args: string[]) {
+  if (args.length < 2) throw new Error("Usage: addfeed <name> <url>");
+  const [name, url] = args;
+
+  const config = readConfig();
+  if (!config.currentUserName) throw new Error("No user logged in.");
+
+  const user = await getUser(config.currentUserName);
+  if (!user) throw new Error("User not found.");
+
+  const feed = await createFeed(name, url, user.id);
+  printFeed(feed, user);
+};
 
 export async function handlerAgg(cmdName: string, ...args: string[]) {
   const feedURL = "https://www.wagslane.dev/index.xml";

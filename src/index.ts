@@ -9,7 +9,7 @@ import {
   handlerDeleteAllUsers,
   handlerGetUsers,
 } from "./commands/users.js";
-import { handlerAgg } from "./commands/rss.js";
+import { handlerAgg, handlerAddFeed } from "./commands/rss.js";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -28,6 +28,7 @@ async function main() {
   registerCommand(commandsRegistry, "reset", handlerDeleteAllUsers);
   registerCommand(commandsRegistry, "users", handlerGetUsers);
   registerCommand(commandsRegistry, "agg", handlerAgg);
+  registerCommand(commandsRegistry, "addfeed", handlerAddFeed);
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
   } catch (err) {
